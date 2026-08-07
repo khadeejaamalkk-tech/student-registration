@@ -1,0 +1,220 @@
+<div class="min-h-screen bg-gray-100 p-8">
+
+  <div class="max-w-7xl mx-auto">
+
+    
+    <h1 class="text-4xl font-bold text-blue-600 mb-8">
+      Student Management System
+    </h1>
+
+    
+    <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+
+      <h2 class="text-2xl font-semibold mb-6">
+        Student Registration
+      </h2>
+
+      <form class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <div>
+          <label class="block font-medium mb-2">Name</label>
+          <input
+            type="text"
+            name="name"
+            placeholder="Enter the name"
+            [(ngModel)]="newStudent.name"
+            class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        
+        <div>
+          <label class="block font-medium mb-2">Age</label>
+          <input
+            type="number"
+            name="age"
+            placeholder="Enter the age"
+            [(ngModel)]="newStudent.age"
+            class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        
+        <div>
+          <label class="block font-medium mb-2">Gender</label>
+
+          <div class="flex gap-6 mt-2">
+
+            <label class="flex items-center gap-2">
+              <input
+                type="radio"
+                name="gender"
+                value="Male"
+                [(ngModel)]="newStudent.gender">
+              Male
+            </label>
+
+            <label class="flex items-center gap-2">
+              <input
+                type="radio"
+                name="gender"
+                value="Female"
+                [(ngModel)]="newStudent.gender">
+              Female
+            </label>
+
+          </div>
+        </div>
+
+       
+        <div>
+          <label class="block font-medium mb-2">Course</label>
+
+          <select
+            name="course"
+            [(ngModel)]="newStudent.course"
+            class="w-full border border-gray-300 rounded-lg p-2">
+
+            <option value="MCA">MCA</option>
+            <option value="BCA">BCA</option>
+
+          </select>
+        </div>
+
+        
+        <div>
+          <label class="block font-medium mb-2">Email</label>
+
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="newStudent.email"
+            class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        
+        <div>
+          <label class="block font-medium mb-2">Phone</label>
+
+          <input
+            type="text"
+            name="phone"
+            [(ngModel)]="newStudent.phone"
+            class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+       
+        <div class="md:col-span-2 flex gap-4 mt-4">
+
+          <button
+            type="button"
+            (click)="isEditing ? updateStudent() : registerStudent()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition">
+
+            {{isEditing ? 'Update' : 'Register'}}
+
+          </button>
+
+          <button
+            *ngIf="isEditing"
+            type="button"
+            (click)="cancelEdit()"
+            class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition">
+
+            Cancel
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+    
+    <div class="mb-6">
+
+      <input
+        type="text"
+        name="search"
+        placeholder="Search by name..."
+        [(ngModel)]="searchText"
+        class="w-full md:w-96 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+    </div>
+
+    
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+
+      <h2 class="text-2xl font-semibold p-5 border-b">
+        Student List
+      </h2>
+
+      <div class="overflow-x-auto">
+
+        <table class="min-w-full">
+
+          <thead class="bg-blue-600 text-white">
+
+            <tr>
+
+              <th class="p-4 text-left">ID</th>
+              <th class="p-4 text-left">Name</th>
+              <th class="p-4 text-left">Age</th>
+              <th class="p-4 text-left">Gender</th>
+              <th class="p-4 text-left">Course</th>
+              <th class="p-4 text-left">Email</th>
+              <th class="p-4 text-left">Phone</th>
+              <th class="p-4 text-center">Action</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let student of getFliteredStudents()"
+              class="border-b hover:bg-gray-50">
+
+              <td class="p-4">{{student.id}}</td>
+              <td class="p-4">{{student.name}}</td>
+              <td class="p-4">{{student.age}}</td>
+              <td class="p-4">{{student.gender}}</td>
+              <td class="p-4">{{student.course}}</td>
+              <td class="p-4">{{student.email}}</td>
+              <td class="p-4">{{student.phone}}</td>
+
+              <td class="p-4 text-center">
+
+                <button
+                  type="button"
+                  (click)="editStudent(student)"
+                  class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg mr-2">
+
+                  Edit
+
+                </button>
+
+                <button
+                  type="button"
+                  (click)="deleteStudent(student.id)"
+                  class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+
+                  Delete
+
+                </button>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
